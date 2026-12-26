@@ -1,6 +1,6 @@
 {
   "name": "ScanMart Iran",
-  "description": "Iran-localized smart supermarket barcode scanner, self-checkout cart, store price comparison, Toman/Rial & Shamsi receipt app.",
+  "description": "Iran-localized single-store supermarket barcode scanner and self-checkout app with Toman/Rial & Shamsi receipts.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

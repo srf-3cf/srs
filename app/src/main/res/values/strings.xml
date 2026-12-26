@@ -5,4 +5,6 @@
     <string name="content_desc_empty_cart">Empty turquoise shopping basket</string>
     <string name="content_desc_staples_banner">Iranian pantry staples including pistachios, pomegranate, saffron, rice, and tea</string>
     <string name="content_desc_exit_qr">Digital receipt exit gate QR code</string>
+    <string name="receipt_sample_notice">Sample receipt — this is not an official invoice.</string>
+    <string name="receipt_export_button">Export Receipt</string>
 </resources>

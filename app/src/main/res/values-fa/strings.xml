@@ -1,0 +1,4 @@
+<resources>
+    <string name="receipt_sample_notice">رسید نمونه آزمایشی — این برگه فاکتور رسمی نیست.</string>
+    <string name="receipt_export_button">خروجی / اشتراک رسید</string>
+</resources>

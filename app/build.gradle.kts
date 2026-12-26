@@ -67,11 +67,14 @@ android {
 }
 
 val validateReleaseSigning = tasks.register("validateReleaseSigning") {
-  val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
-  val keystoreFile = file(keystorePath)
+  val defaultKeystorePath = "${rootDir}/my-upload-key.jks"
+  val keystoreEnv = providers.environmentVariable("KEYSTORE_PATH")
+  val keystorePathProvider = keystoreEnv.map { it.takeIf(String::isNotBlank) ?: defaultKeystorePath }.orElse(defaultKeystorePath)
   val storePwd = providers.environmentVariable("STORE_PASSWORD")
   val keyPwd = providers.environmentVariable("KEY_PASSWORD")
   doLast {
+    val keystorePath = keystorePathProvider.get()
+    val keystoreFile = File(keystorePath)
     val missing = buildList {
       if (!keystoreFile.exists()) add("keystore file at $keystorePath (or KEYSTORE_PATH)")
       if (storePwd.orNull.isNullOrBlank()) add("STORE_PASSWORD")
@@ -86,7 +89,9 @@ val validateReleaseSigning = tasks.register("validateReleaseSigning") {
   }
 }
 
-tasks.matching { it.name == "validateSigningRelease" || it.name == "preReleaseBuild" }.configureEach {
+tasks.matching {
+  it.name == "preReleaseBuild" || it.name == "packageRelease" || it.name == "signReleaseBundle"
+}.configureEach {
   dependsOn(validateReleaseSigning)
 }
 

@@ -1,5 +1,8 @@
 package com.example.ui.components
 
+import android.content.Intent
+import android.content.res.Configuration
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -24,8 +27,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Science
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material3.Button
@@ -37,6 +42,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -50,6 +56,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -74,6 +81,121 @@ import com.example.util.AppLanguage
 import com.example.util.AppStrings
 import com.example.util.BarcodeValidator
 import com.example.util.IranFormat
+import java.util.Locale
+
+@Composable
+fun localizedStringResource(@StringRes id: Int, language: AppLanguage): String {
+    val context = LocalContext.current
+    return remember(id, language, context) {
+        val config = Configuration(context.resources.configuration).apply {
+            setLocale(Locale.forLanguageTag(language.code))
+        }
+        context.createConfigurationContext(config).getString(id)
+    }
+}
+
+@Composable
+fun SampleReceiptNoticeBanner(
+    language: AppLanguage,
+    modifier: Modifier = Modifier,
+) {
+    val notice = localizedStringResource(R.string.receipt_sample_notice, language)
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("receipt_sample_notice_banner"),
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+        shape = RoundedCornerShape(10.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.35f)),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Info,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+            )
+            Text(
+                text = notice,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+    }
+}
+
+fun buildReceiptExportText(
+    receipt: ReceiptEntity,
+    preferences: UserPreferences,
+    strings: AppStrings,
+    sampleNotice: String,
+): String = buildString {
+    appendLine(sampleNotice)
+    appendLine("--------------------------------")
+    appendLine("${strings.receiptModalTitle} — ${receipt.storeName}")
+    appendLine("${strings.trackingCodeLabel}: ${receipt.trackingCode}")
+    appendLine(
+        IranFormat.formatDateTime(
+            receipt.timestampMillis,
+            preferences.language,
+            preferences.usePersianDigits,
+        )
+    )
+    if (receipt.itemsSummaryJson.isNotBlank()) {
+        appendLine()
+        appendLine(receipt.itemsSummaryJson)
+    }
+    appendLine()
+    appendLine(
+        "${strings.subtotalLabel}: ${
+            IranFormat.formatPrice(
+                receipt.subtotalToman,
+                preferences.currency,
+                preferences.language,
+                preferences.usePersianDigits,
+            )
+        }"
+    )
+    if (receipt.discountToman > 0) {
+        appendLine(
+            "${strings.discountLabel}: -${
+                IranFormat.formatPrice(
+                    receipt.discountToman,
+                    preferences.currency,
+                    preferences.language,
+                    preferences.usePersianDigits,
+                )
+            }"
+        )
+    }
+    appendLine(
+        "${strings.vatRateLabel}: ${
+            IranFormat.formatPrice(
+                receipt.vatToman,
+                preferences.currency,
+                preferences.language,
+                preferences.usePersianDigits,
+            )
+        }"
+    )
+    appendLine(
+        "${strings.payableTotalLabel}: ${
+            IranFormat.formatPrice(
+                receipt.totalToman,
+                preferences.currency,
+                preferences.language,
+                preferences.usePersianDigits,
+            )
+        }"
+    )
+    appendLine("QR: ${receipt.qrPayload}")
+    appendLine("--------------------------------")
+    append(sampleNotice)
+}
 
 @Composable
 fun OriginBadge(
@@ -430,6 +552,9 @@ fun ReceiptQrDialog(
     strings: AppStrings,
     onDismiss: () -> Unit,
 ) {
+    val context = LocalContext.current
+    val sampleNotice = localizedStringResource(R.string.receipt_sample_notice, preferences.language)
+    val exportLabel = localizedStringResource(R.string.receipt_export_button, preferences.language)
     val qrBitmap = remember(receipt.qrPayload) {
         QrCodeGenerator.generateQrBitmap(receipt.qrPayload, 520)
     }
@@ -473,6 +598,9 @@ fun ReceiptQrDialog(
                 }
 
                 Spacer(Modifier.height(6.dp))
+                SampleReceiptNoticeBanner(language = preferences.language)
+
+                Spacer(Modifier.height(8.dp))
                 Surface(
                     color = MaterialTheme.colorScheme.primaryContainer,
                     shape = RoundedCornerShape(10.dp),
@@ -589,14 +717,47 @@ fun ReceiptQrDialog(
                 )
 
                 Spacer(Modifier.height(16.dp))
-                Button(
-                    onClick = onDismiss,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("receipt_done_button"),
-                    shape = RoundedCornerShape(14.dp),
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Text(strings.close)
+                    OutlinedButton(
+                        onClick = {
+                            val exportText = buildReceiptExportText(
+                                receipt = receipt,
+                                preferences = preferences,
+                                strings = strings,
+                                sampleNotice = sampleNotice,
+                            )
+                            val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                                type = "text/plain"
+                                putExtra(Intent.EXTRA_SUBJECT, receipt.trackingCode)
+                                putExtra(Intent.EXTRA_TEXT, exportText)
+                            }
+                            context.startActivity(Intent.createChooser(sendIntent, exportLabel))
+                        },
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("export_receipt_button"),
+                        shape = RoundedCornerShape(14.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Share,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(exportLabel, maxLines = 1)
+                    }
+                    Button(
+                        onClick = onDismiss,
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("receipt_done_button"),
+                        shape = RoundedCornerShape(14.dp),
+                    ) {
+                        Text(strings.close)
+                    }
                 }
             }
         }

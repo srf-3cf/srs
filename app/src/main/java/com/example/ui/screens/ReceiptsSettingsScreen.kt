@@ -53,6 +53,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.data.local.ReceiptEntity
 import com.example.ui.ScanMartUiState
+import com.example.ui.components.SampleReceiptNoticeBanner
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.util.AppLanguage
 import com.example.util.AppStrings
@@ -320,6 +321,8 @@ fun ReceiptsSettingsScreen(
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
             )
+            Spacer(Modifier.height(6.dp))
+            SampleReceiptNoticeBanner(language = uiState.preferences.language)
         }
 
         if (uiState.receipts.isEmpty()) {
@@ -441,6 +444,7 @@ private fun ReceiptHistoryCard(
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            SampleReceiptNoticeBanner(language = uiState.preferences.language)
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
 

@@ -2,13 +2,13 @@ package com.example.data.local
 
 /**
  * Sample Iranian supermarket catalog for offline testing and demonstration.
- * Every barcode passes strict GS1 EAN-13 check-digit validation.
+ * Every barcode uses the GS1 internal-use range (200-299) with a valid EAN-13 check digit.
  * Includes both VAT-exempt (0%) basic staples and standard taxable (10%) goods.
  */
 object IranCatalogSeed {
     fun initialProducts(): List<ProductEntity> = listOf(
         ProductEntity(
-            barcode = "6260152011024",
+            barcode = "2000001000014",
             nameFa = "شیر پرچرب بطری (نمونه)",
             nameEn = "Full-Fat Bottled Milk (Sample)",
             brandFa = "برند نمونه لبنی",
@@ -22,7 +22,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260152014414",
+            barcode = "2010001000020",
             nameFa = "ماست پرچرب سطلی (نمونه)",
             nameEn = "Full-Fat Bucket Yogurt (Sample)",
             brandFa = "برند نمونه لبنی",
@@ -36,7 +36,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260110023410",
+            barcode = "2020001000036",
             nameFa = "پنیر سفید ایرانی (نمونه)",
             nameEn = "White Iranian Cheese (Sample)",
             brandFa = "برند نمونه لبنی",
@@ -50,7 +50,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260120045013",
+            barcode = "2030001000042",
             nameFa = "خامه صبحانه (نمونه)",
             nameEn = "Breakfast Cream (Sample)",
             brandFa = "برند نمونه لبنی",
@@ -64,7 +64,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260104010013",
+            barcode = "2040001000058",
             nameFa = "برنج هاشمی معطر (نمونه)",
             nameEn = "Hashemi Aromatic Rice (Sample)",
             brandFa = "برند نمونه غلات",
@@ -78,7 +78,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260145001124",
+            barcode = "2050001000064",
             nameFa = "روغن آفتابگردان (نمونه)",
             nameEn = "Sunflower Cooking Oil (Sample)",
             brandFa = "برند نمونه خواربار",
@@ -92,7 +92,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260290012310",
+            barcode = "2060001000070",
             nameFa = "ماکارونی فرمی (نمونه)",
             nameEn = "Spiral Pasta (Sample)",
             brandFa = "برند نمونه خواربار",
@@ -106,7 +106,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260177003219",
+            barcode = "2070001000086",
             nameFa = "رب گوجه‌فرنگی (نمونه)",
             nameEn = "Tomato Paste (Sample)",
             brandFa = "برند نمونه خواربار",
@@ -120,7 +120,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260104098820",
+            barcode = "2080001000092",
             nameFa = "زعفران سرگل قائنات (نمونه)",
             nameEn = "Qaenat Saffron (Sample)",
             brandFa = "برند نمونه ادویه",
@@ -134,7 +134,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260201055016",
+            barcode = "2090001000107",
             nameFa = "پسته اکبری برشته (نمونه)",
             nameEn = "Roasted Pistachios (Sample)",
             brandFa = "برند نمونه خشکبار",
@@ -148,7 +148,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260330019903",
+            barcode = "2100001000110",
             nameFa = "دوغ سنتی نعناع (نمونه)",
             nameEn = "Mint Traditional Doogh (Sample)",
             brandFa = "برند نمونه نوشیدنی",
@@ -162,7 +162,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260188022100",
+            barcode = "2110001000126",
             nameFa = "آب معدنی بسته ۶ عددی (نمونه)",
             nameEn = "Mineral Water 6-Pack (Sample)",
             brandFa = "برند نمونه نوشیدنی",
@@ -176,7 +176,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260245011887",
+            barcode = "2120001000132",
             nameFa = "شربت سکنجبین خیار (نمونه)",
             nameEn = "Sekanjebin Syrup (Sample)",
             brandFa = "برند نمونه نوشیدنی",
@@ -190,7 +190,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "5012345678900",
+            barcode = "2130001000148",
             nameFa = "چای سیاه ارل‌گری (نمونه)",
             nameEn = "Earl Grey Black Tea (Sample)",
             brandFa = "برند نمونه چای",
@@ -204,7 +204,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260119044119",
+            barcode = "2140001000154",
             nameFa = "بیسکویت ساده (نمونه)",
             nameEn = "Classic Tea Biscuit (Sample)",
             brandFa = "برند نمونه تنقلات",
@@ -218,7 +218,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260309018722",
+            barcode = "2150001000160",
             nameFa = "شکلات تلخ ۷۸٪ (نمونه)",
             nameEn = "78% Dark Chocolate (Sample)",
             brandFa = "برند نمونه تنقلات",
@@ -232,7 +232,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260277005540",
+            barcode = "2160001000176",
             nameFa = "چیپس سرکه نمکی (نمونه)",
             nameEn = "Salt & Vinegar Chips (Sample)",
             brandFa = "برند نمونه تنقلات",
@@ -246,7 +246,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260166088012",
+            barcode = "2170001000182",
             nameFa = "مایع ظرفشویی لیمویی (نمونه)",
             nameEn = "Lemon Dishwashing Liquid (Sample)",
             brandFa = "برند نمونه شوینده",
@@ -260,7 +260,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "6260215014092",
+            barcode = "2180001000198",
             nameFa = "دستمال کاغذی ۲۰۰ برگ (نمونه)",
             nameEn = "200-Sheet Facial Tissue (Sample)",
             brandFa = "برند نمونه بهداشتی",
@@ -274,7 +274,7 @@ object IranCatalogSeed {
             isSampleData = true,
         ),
         ProductEntity(
-            barcode = "8690504012344",
+            barcode = "2190001000203",
             nameFa = "پودر لباسشویی (نمونه)",
             nameEn = "Laundry Detergent Powder (Sample)",
             brandFa = "برند نمونه شوینده",
